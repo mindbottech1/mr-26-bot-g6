@@ -306,6 +306,21 @@
     .pair .gu{font-size:13.5px}
   }
 
+  /* reports page */
+  .rpgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .rpgrid>div{min-width:0}
+  .tbl.rpscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rptbl{width:100%;min-width:700px;border-collapse:separate;border-spacing:0;font-size:14px}
+  .rptbl th{background:#e8f4f5;color:var(--accent2);font-size:12px;padding:8px 4px;text-align:center;font-weight:800;vertical-align:middle;white-space:nowrap}
+  .rptbl th .gu{display:block;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.25}
+  .rptbl td{padding:9px 4px;border-top:1px solid var(--line);text-align:center;vertical-align:middle;font-weight:600}
+  .rptbl th:first-child,.rptbl td:first-child{position:sticky;left:0;z-index:1;text-align:left;padding-left:10px;min-width:92px;box-shadow:1px 0 0 var(--line)}
+  .rptbl td:first-child{background:#fff;font-weight:800}
+  .rptbl th:first-child{background:#e8f4f5}
+  .rptbl td small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}
+  .rptbl .macts{display:flex;gap:6px;justify-content:center;align-items:center}
+  .rptbl th.rpnote,.rptbl td.rpnote{text-align:left;min-width:130px;padding-left:8px;white-space:normal;overflow-wrap:anywhere}
+  .rptbl td.rpnote{font-weight:800}
   /* medicines page */
   .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
   .slots label{margin:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#f7fafb;cursor:pointer}
@@ -383,6 +398,7 @@
   <button type="button" data-go="graph">📈 Graph<span class="gu">(ગ્રાફ)</span></button>
   <button type="button" data-go="monitor">🖥️ Monitor<span class="gu">(મોનિટર)</span></button>
   <button type="button" data-go="meds">💊 Medicines<span class="gu">(દવાઓ)</span></button>
+  <button type="button" data-go="reports">🧪 Reports<span class="gu">(રિપોર્ટ)</span></button>
   <button type="button" data-go="print">🖨️ Print<span class="gu">(પ્રિન્ટ)</span></button>
   <button type="button" data-go="users" id="usersBtn" class="hide">⋮ Manage User<span class="gu">(યુઝર મેનેજ કરો)</span></button>
   <button type="button" class="out" id="logout">🚪 Log out<span class="gu">(લોગ આઉટ)</span></button>
@@ -614,6 +630,35 @@
     <div id="medRemoved"></div>
   </section>
 
+  <!-- REPORTS (admin only: add / edit / remove lab reports by date) -->
+  <section class="pane hide" id="v-reports">
+    <div class="phead"><h2>🧪 Reports <span class="gu">(રિપોર્ટ)</span></h2><button type="button" class="mini" id="reprefresh">🔄 Refresh</button></div>
+    <p class="sub" id="repsub">Add, edit or remove lab reports by date. Newest date is shown first.</p>
+    <div id="repAdmin">
+      <button type="button" class="section dlsbtn" id="repAddBtn" aria-expanded="false" aria-controls="repForm"><span>➕ ADD REPORT <span class="gu">(રિપોર્ટ ઉમેરો)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="repForm" class="hide">
+        <div class="dhead2" id="repFormTitle">➕ Add report</div>
+        <label for="rpdate">📅 Date <span class="gu">(તારીખ)</span></label>
+        <input type="date" id="rpdate">
+        <div class="rpgrid" id="repFields"></div>
+        <button type="button" class="mini" id="repCatBtn" style="margin-top:12px">➕ Add report category <span class="gu">(રિપોર્ટ પ્રકાર ઉમેરો)</span></button>
+        <div id="repCatBox" class="hide" style="margin-top:8px">
+          <input id="rcatnew" maxlength="20" autocomplete="off" placeholder="New category name, e.g. S.Protein">
+          <button type="button" class="btn submit" id="repCatAdd" style="margin-top:8px">➕ Add category</button>
+          <div class="err" id="e-repcat"></div>
+        </div>
+        <label for="rpnote">📝 Note <small>(optional)</small> <span class="gu">(નોંધ)</span></label>
+        <input id="rpnote" maxlength="200" autocomplete="off" placeholder="e.g. before dialysis">
+        <div class="err" id="e-rep"></div>
+        <button type="button" class="btn submit" id="repSave">➕ Add report</button>
+        <button type="button" class="btn cancel" id="repCancel">✖ Cancel</button>
+      </div>
+    </div>
+    <div class="dhead2">✅ Reports <span class="gu">(રિપોર્ટ)</span></div>
+    <div id="repActive"></div>
+    <div class="med-manage"><button type="button" class="mini hide" id="repManageBtn">Update</button></div>
+  </section>
+
   <!-- PRINT -->
   <section class="pane hide" id="v-print">
     <div class="phead"><h2>🖨️ Print <span class="gu">(પ્રિન્ટ)</span></h2></div>
@@ -700,6 +745,7 @@ $("pnSel").addEventListener("change", () => {
   if (!$("v-graph").classList.contains("hide")) openGraph();
   if (!$("v-monitor").classList.contains("hide")) openMonitor();
   if (!$("v-meds").classList.contains("hide")) loadMeds();         // the medicine list belongs to the chosen patient
+  if (!$("v-reports").classList.contains("hide")) loadReps();      // so do the reports
 });
 showPatient();
 
@@ -803,7 +849,7 @@ $("nbtn").addEventListener("click", async () => {
 function show(name){
   if (name !== "users") adminPin = null;       // Manage User locks again when you leave it
   if (name !== "monitor") monStop();           // the monitor only runs while it is on screen
-  ["login","entry","history","graph","monitor","meds","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
+  ["login","entry","history","graph","monitor","meds","reports","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
   document.querySelectorAll(".drawer [data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === name));
   closeMenu();
 }
@@ -813,13 +859,14 @@ $("menuBtn").addEventListener("click", openMenu);
 $("overlay").addEventListener("click", closeMenu);
 document.querySelectorAll(".drawer [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
 function go(v){
-  if ((v === "graph" || v === "print") && !isAdmin()) v = "entry";     // Graph and Print are for the admin only
+  if (!isAdmin() && ["entry", "history", "meds"].indexOf(v) < 0) v = "entry";   // users: New Entry, History and Medicines only
   show(v);
   if (v === "entry" && editing) reset();
   if (v === "history") loadHistory();
   if (v === "graph") openGraph();
   if (v === "monitor") openMonitor();
   if (v === "meds") loadMeds();
+  if (v === "reports") loadReps();
   if (v === "print") openPrint();
   if (v === "users") openUsers();
 }
@@ -864,7 +911,7 @@ function enterApp(){
   $("who").textContent = session.name; $("who").classList.remove("hide");
   $("menuBtn").style.visibility = "visible";
   $("usersBtn").classList.toggle("hide", !isAdmin());
-  document.querySelectorAll('.drawer [data-go="graph"],.drawer [data-go="print"]').forEach(b => b.classList.toggle("hide", !isAdmin()));
+  document.querySelectorAll('.drawer [data-go="graph"],.drawer [data-go="monitor"],.drawer [data-go="reports"],.drawer [data-go="print"]').forEach(b => b.classList.toggle("hide", !isAdmin()));
   $("pnBox").classList.remove("hide");
   showPatient();
   $("lpin").value = ""; showLoginError("");
@@ -1958,6 +2005,149 @@ $("v-meds").addEventListener("click", async e => {
     if (r.ok){ showFlash("ok", a === "remove" ? "Medicine Removed" : "Medicine Added Back", 1500); loadMeds(); }
     else if (isAuthErr(r.error || "")) logout(r.error);
     else { b.disabled = false; alert(r.error || "Could not save."); }
+  }catch(err){ b.disabled = false; alert("Could not reach the server. Nothing was changed."); }
+});
+
+/* ---------- Reports (admin only): lab values by date, categories can be added ---------- */
+const REP_GU = { HB: "હિમોગ્લોબિન", WBC: "શ્વેતકણ", Platelets: "પ્લેટલેટ્સ", Urea: "યુરિયા", Potassium: "પોટેશિયમ",
+                 Phosphorus: "ફોસ્ફરસ", Creatinine: "ક્રિએટિનિન", Sodium: "સોડિયમ" };
+const REP_DEF = Object.keys(REP_GU);
+let REPS = [], REP_CATS = REP_DEF.slice(), repEdit = null, repManageMode = false;
+const repDmy2iso = s => {
+  const m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(String(s || "").trim());
+  return m ? m[3] + "-" + pad(m[2]) + "-" + pad(m[1]) : "";
+};
+const repGu = c => REP_GU[c] ? ` <span class="gu">(${REP_GU[c]})</span>` : "";
+function buildRepFields(vals){
+  vals = vals || {};
+  $("repFields").innerHTML = REP_CATS.map((c, i) =>
+    `<div><label for="rf_${i}">${esc(c)}${repGu(c)}</label><input id="rf_${i}" data-cat="${esc(c)}" maxlength="10" inputmode="decimal" autocomplete="off" value="${esc(vals[c] || "")}"></div>`).join("");
+}
+function readRepFields(){
+  const o = {};
+  document.querySelectorAll("#repFields input").forEach(i => { o[i.dataset.cat] = i.value.trim(); });
+  return o;
+}
+function setRep(open){
+  $("repForm").classList.toggle("hide", !open);
+  $("repAddBtn").setAttribute("aria-expanded", open ? "true" : "false");
+}
+function openRepForm(r){
+  repEdit = r ? r.id : null;
+  $("repFormTitle").textContent = r ? "✏️ Edit report" : "➕ Add report";
+  $("repSave").textContent = r ? "💾 Save changes" : "➕ Add report";
+  $("rpdate").max = todayIso();
+  $("rpdate").value = r ? repDmy2iso(r.date) : todayIso();
+  buildRepFields(r ? r.vals : {});
+  $("rpnote").value = r ? dashIf(r.note) : "";
+  $("repCatBox").classList.add("hide"); $("e-repcat").style.display = "none"; $("rcatnew").value = "";
+  $("e-rep").style.display = "none";
+  setRep(true);
+  if (r) $("rpdate").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function endRepEdit(){ repEdit = null; setRep(false); }
+$("repAddBtn").addEventListener("click", () => { if ($("repForm").classList.contains("hide")) openRepForm(null); else endRepEdit(); });
+$("repCancel").addEventListener("click", endRepEdit);
+
+/* add a new report category (a new column for every patient) */
+$("repCatBtn").addEventListener("click", () => {
+  $("repCatBox").classList.toggle("hide");
+  if (!$("repCatBox").classList.contains("hide")) $("rcatnew").focus();
+});
+$("repCatAdd").addEventListener("click", async () => {
+  const err = $("e-repcat"), btn = $("repCatAdd"), name = $("rcatnew").value.trim();
+  const fail = m => { err.textContent = m; err.style.display = "block"; };
+  err.style.display = "none";
+  if (!name) return fail("Enter the category name.");
+  if (REP_CATS.some(c => c.toLowerCase() === name.toLowerCase())) return fail("This category already exists.");
+  btn.disabled = true;
+  try{
+    const r = await call("repaddcat", { repcat: name });
+    if (r.ok){
+      const typed = readRepFields();
+      REP_CATS = r.cats && r.cats.length ? r.cats : REP_CATS.concat([name]);
+      buildRepFields(typed); renderReps();
+      $("rcatnew").value = ""; $("repCatBox").classList.add("hide");
+      showFlash("ok", "Category Added", 1500);
+      const f = document.querySelector('#repFields input[data-cat="' + name.replace(/"/g, '\\"') + '"]'); if (f) f.focus();
+    }
+    else if (isAuthErr(r.error || "")) logout(r.error);
+    else fail(r.error || "Could not add the category.");
+  }catch(e){ fail("Could not reach the server. Nothing was added."); }
+  finally{ btn.disabled = false; }
+});
+
+function repActions(r){
+  if (!isAdmin() || !repManageMode) return "";
+  return `<td><div class="macts"><button type="button" class="med-icon" title="Edit report" aria-label="Edit report" data-repact="edit" data-id="${esc(r.id)}">✎</button>` +
+         `<button type="button" class="med-icon del" title="Remove report" aria-label="Remove report" data-repact="remove" data-id="${esc(r.id)}">✕</button></div></td>`;
+}
+function repTable(list){
+  const act = repManageMode && isAdmin();
+  const head = '<th>Date<span class="gu">(તારીખ)</span></th>' + REP_CATS.map(c => `<th>${esc(c)}${REP_GU[c] ? `<span class="gu">(${REP_GU[c]})</span>` : ""}</th>`).join("") +
+    '<th class="rpnote">Note<span class="gu">(નોંધ)</span></th>' + (act ? "<th></th>" : "");
+  const rows = list.map(r =>
+    `<tr><td>${esc(r.date || "-")}</td>` + REP_CATS.map(c => `<td>${esc(dashIf(r.vals && r.vals[c]) || "-")}</td>`).join("") +
+    `<td class="rpnote">${esc(dashIf(r.note) || "-")}</td>` + repActions(r) + "</tr>").join("");
+  const minw = 92 + REP_CATS.length * 72 + 130 + (act ? 80 : 0);
+  return `<div class="tbl rpscroll"><table class="rptbl" style="min-width:${minw}px"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderReps(){
+  $("repActive").innerHTML = REPS.length ? repTable(REPS) : '<div class="empty">No reports added yet.</div>';
+  $("repManageBtn").classList.toggle("hide", !REPS.length);
+  $("repManageBtn").textContent = repManageMode ? "Done" : "Update";
+}
+async function loadReps(){
+  const A = $("repActive");
+  if (!isAdmin()) return go("entry");
+  endRepEdit();
+  repManageMode = false;
+  A.innerHTML = '<div class="empty">Loading…</div>';
+  try{
+    const r = await call("replist");
+    if (!r.ok) return handleFail(r, A);
+    REP_CATS = (r.cats && r.cats.length) ? r.cats : REP_DEF.slice();
+    REPS = r.reps || [];                      // already in date order from the sheet
+    buildRepFields({});
+    renderReps();
+  }catch(e){ A.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
+}
+$("reprefresh").addEventListener("click", loadReps);
+$("repManageBtn").addEventListener("click", () => { repManageMode = !repManageMode; renderReps(); });
+
+$("repSave").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+  const err = $("e-rep"), btn = $("repSave");
+  const fail = m => { err.textContent = m; err.style.display = "block"; };
+  err.style.display = "none";
+  const date = $("rpdate").value;
+  if (!date) return fail("Select the report date.");
+  if (date > todayIso()) return fail("Future date is not allowed.");
+  const vals = readRepFields();
+  if (!Object.keys(vals).some(k => vals[k])) return fail("Enter at least one report value.");
+  if (!curPatient) return fail("No patient is assigned to you.");
+  btn.disabled = true;
+  try{
+    const r = await call(repEdit ? "repupdate" : "repadd", { repid: repEdit || "", repdate: date, repvals: JSON.stringify(vals), repnote: $("rpnote").value.trim() });
+    if (r.ok){ showFlash("ok", "Report Saved", 1500); await loadReps(); }
+    else if (isAuthErr(r.error || "")) logout(r.error);
+    else fail(r.error || "Could not save.");
+  }catch(e){ fail("Could not reach the server. Nothing was saved."); }
+  finally{ btn.disabled = false; }
+});
+$("v-reports").addEventListener("click", async e => {
+  const b = e.target.closest("[data-repact]");
+  if (!b || !isAdmin()) return;
+  const r = REPS.filter(x => x.id === b.dataset.id)[0], a = b.dataset.repact;
+  if (!r) return;
+  if (a === "edit") return openRepForm(r);
+  if (!confirm("Remove the report of " + r.date + "?")) return;
+  b.disabled = true;
+  try{
+    const res = await call("repremove", { repid: r.id });
+    if (res.ok){ showFlash("ok", "Report Removed", 1500); loadReps(); }
+    else if (isAuthErr(res.error || "")) logout(res.error);
+    else { b.disabled = false; alert(res.error || "Could not remove."); }
   }catch(err){ b.disabled = false; alert("Could not reach the server. Nothing was changed."); }
 });
 
