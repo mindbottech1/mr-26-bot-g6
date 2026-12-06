@@ -393,6 +393,23 @@
   .tabbar button{flex:none;white-space:nowrap;font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--accent2);cursor:pointer}
   .tabbar button .gu{display:inline;margin:0 0 0 3px;font-size:13px;font-weight:600;color:inherit}
   .tabbar button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:620px;z-index:15;display:flex;background:#fff;border-top:1.5px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+  .bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 0;min-height:56px;border-radius:12px;cursor:pointer}
+  .bnav button small{font-size:11px;font-weight:600}
+  .bnav button.active{color:var(--accent2);background:#e0f4f4}
+  @media(min-width:641px){.bnav{display:none!important}}
+  @media(max-width:640px){.menu-btn{display:none}body.hasnav{padding-bottom:100px}}
+  .wklab{flex:1;text-align:center;font-weight:800;color:var(--accent2);font-size:16px}
+  .wkg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .wkc{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}
+  .wkc small{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+  .wkc b{font-size:22px}.wkc .o{color:#c2410c}
+  .trchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .trchips button{border:1.5px solid var(--line);background:#fff;color:var(--accent2);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .trchips button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .o{color:#c2410c}
+  .drc .dn{font-size:18px;font-weight:800}.drc .dl{font-size:14.5px;margin-top:4px;overflow-wrap:anywhere}
+  .drc .ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-weight:700}
   .alist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
   .acard{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:700;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}
   .acard:hover{background:#eef6f7}
@@ -437,6 +454,7 @@
   <button type="button" data-go="admin" data-grp="admin">⚙️ Admin<span class="gu">(એડમિન)</span></button>
 </nav>
 
+<nav class="bnav hide" id="bnav" aria-label="Main"><button type="button" data-go="entry" data-grp="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span><small>(હોમ)</small></button><button type="button" data-go="history" data-grp="monitor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitor</span><small>(મોનિટર)</small></button><button type="button" data-go="meds" data-grp="treat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/></svg><span>Treatment</span><small>(સારવાર)</small></button><button type="button" data-go="admin" data-grp="admin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Admin</span><small>(એડમિન)</small></button></nav>
 <div class="card">
   <header>
     <button type="button" class="back-btn hide" id="backBtn" aria-label="Back">←</button>
@@ -697,12 +715,50 @@
     <div class="med-manage"><button type="button" class="mini hide" id="repManageBtn">Update</button></div>
   </section>
 
+  <!-- WEEKLY SUMMARY (admin) -->
+  <section class="pane hide" id="v-weekly">
+    <div class="phead"><h2>📅 Weekly Summary <span class="gu">(સાપ્તાહિક સારાંશ)</span></h2><button type="button" class="mini" id="wkrefresh">🔄 Refresh</button></div>
+    <p class="sub">The 7 days shown below. Values outside the normal range are in orange.</p>
+    <div class="dnav"><button type="button" class="navb" id="wkPrev" aria-label="Previous week">‹</button><div class="wklab" id="wkLabel"></div><button type="button" class="navb" id="wkNext" aria-label="Next week">›</button></div>
+    <div id="wkBox"></div>
+    <button type="button" class="btn submit" id="wkPdf">📄 Create PDF of these readings <span class="gu">(PDF બનાવો)</span></button>
+    <div class="err" id="e-wk"></div><div id="wkOut"></div>
+  </section>
+
+  <!-- REPORT TRENDS (admin) -->
+  <section class="pane hide" id="v-trends">
+    <div class="phead"><h2>📈 Report Trends <span class="gu">(રિપોર્ટ ટ્રેન્ડ)</span></h2><button type="button" class="mini" id="trrefresh">🔄 Refresh</button></div>
+    <p class="sub">Tap a test to see how its value changed over the report dates.</p>
+    <div class="trchips" id="trChips"></div>
+    <div id="trBox"></div>
+  </section>
+
+  <!-- EMERGENCY CARD (everyone adds / edits, only the admin deletes) -->
+  <section class="pane hide" id="v-emerg">
+    <div class="phead"><h2>🚑 Emergency Card <span class="gu">(ઇમરજન્સી કાર્ડ)</span></h2><button type="button" class="mini" id="docrefresh">🔄 Refresh</button></div>
+    <p class="sub">Doctors to call in an emergency. Everyone can add or edit; only the admin can delete.</p>
+    <button type="button" class="section dlsbtn" id="docAddBtn" aria-expanded="false" aria-controls="docForm"><span>➕ ADD DOCTOR <span class="gu">(ડોક્ટર ઉમેરો)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="docForm" class="hide">
+      <div class="dhead2" id="docFormTitle">➕ Add doctor</div>
+      <label for="dr_name">🧑‍⚕️ Doctor name <span class="gu">(ડોક્ટરનું નામ)</span></label><input id="dr_name" maxlength="60" autocomplete="off">
+      <label for="dr_occ">💼 Occupation <span class="gu">(વ્યવસાય)</span></label><input id="dr_occ" maxlength="40" autocomplete="off">
+      <label for="dr_spec">🩺 Specialization <span class="gu">(વિશેષતા)</span></label><input id="dr_spec" maxlength="60" autocomplete="off">
+      <label for="dr_addr">🏥 Hospital / Address <span class="gu">(હોસ્પિટલ / સરનામું)</span></label><input id="dr_addr" maxlength="200" autocomplete="off">
+      <label for="dr_contact">📞 Contact details <span class="gu">(સંપર્ક વિગતો)</span></label><input id="dr_contact" maxlength="100" inputmode="tel" autocomplete="off">
+      <div class="err" id="e-dr"></div>
+      <button type="button" class="btn submit" id="drSave">➕ Add doctor</button>
+      <button type="button" class="btn cancel" id="drCancel">✖ Cancel</button>
+    </div>
+    <div id="docList"></div>
+  </section>
+
   <!-- ADMIN (list of sub menus) -->
   <section class="pane hide" id="v-admin">
     <div class="phead"><h2>⚙️ Admin <span class="gu">(એડમિન)</span></h2></div>
     <div class="alist">
       <button type="button" class="acard adminonly" data-go="print">🖨️ Print<span class="gu">(પ્રિન્ટ)</span></button>
       <button type="button" class="acard adminonly" id="usersBtn" data-go="users">👥 Manage Users<span class="gu">(યુઝર મેનેજ કરો)</span></button>
+      <button type="button" class="acard" data-go="emerg">🚑 Emergency Card<span class="gu">(ઇમરજન્સી કાર્ડ)</span></button>
       <button type="button" class="acard out" id="logout">🚪 Log Out<span class="gu">(લોગ આઉટ)</span></button>
       <button type="button" class="acard" data-go="notif">🔔 Notifications<span class="gu">(નોટિફિકેશન)</span></button>
     </div>
@@ -803,6 +859,9 @@ $("pnSel").addEventListener("change", () => {
   if (!$("v-monitor").classList.contains("hide")) openMonitor();
   if (!$("v-meds").classList.contains("hide")) loadMeds();         // the medicine list belongs to the chosen patient
   if (!$("v-reports").classList.contains("hide")) loadReps();      // so do the reports
+  if (curView === "weekly") loadWeekly();
+  if (curView === "trends") openTrends();
+  if (curView === "emerg") loadDocs();
 });
 showPatient();
 
@@ -905,13 +964,13 @@ $("nbtn").addEventListener("click", async () => {
 /* ---------- views + menu ---------- */
 /* category of each page: Monitor = History / Graph / ECG, Treatment = Medicines / Reports, Admin = Print / Manage Users / Notifications */
 const GROUPS = {
-  monitor: [["history", "📋", "History", "હિસ્ટ્રી"], ["graph", "📈", "Graph", "ગ્રાફ"], ["monitor", "💓", "ECG", "ઈસીજી"]],
-  treat:   [["meds", "💊", "Medicines", "દવાઓ"], ["reports", "🧪", "Reports", "રિપોર્ટ"]]
+  monitor: [["history", "📋", "History", "હિસ્ટ્રી"], ["graph", "📈", "Graph", "ગ્રાફ"], ["monitor", "💓", "ECG", "ઈસીજી"], ["weekly", "📅", "Weekly", "સાપ્તાહિક"]],
+  treat:   [["meds", "💊", "Medicines", "દવાઓ"], ["reports", "🧪", "Reports", "રિપોર્ટ"], ["trends", "📈", "Trends", "ટ્રેન્ડ"]]
 };
-const groupOf = v => ({ entry: "home", history: "monitor", graph: "monitor", monitor: "monitor", meds: "treat", reports: "treat",
+const groupOf = v => ({ entry: "home", history: "monitor", graph: "monitor", monitor: "monitor", meds: "treat", reports: "treat", trends: "treat", weekly: "monitor", emerg: "admin",
                         admin: "admin", print: "admin", users: "admin", notif: "admin" })[v] || "";
-/* users: Home, History, Medicines, Reports (view only) and Notifications. Graph, ECG, Print and Manage Users are for the admin. */
-const allowedView = v => isAdmin() || ["entry", "history", "meds", "reports", "notif", "admin"].indexOf(v) >= 0;
+/* users: Home, History, Medicines, Emergency Card and Notifications. Graph, ECG, Weekly, Reports, Trends, Print and Manage Users are for the admin. */
+const allowedView = v => isAdmin() || ["entry", "history", "meds", "notif", "admin", "emerg"].indexOf(v) >= 0;
 let curView = "login";
 function renderTabs(name){
   const bar = $("tabbar");
@@ -922,14 +981,17 @@ function renderTabs(name){
 }
 $("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 $("v-admin").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });   // Print / Manage Users / Notifications cards
-$("backBtn").addEventListener("click", () => go(["print", "users", "notif"].indexOf(curView) >= 0 ? "admin" : "entry"));   // Admin sub pages go back to the Admin page
+$("bnav").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+$("backBtn").addEventListener("click", () => go(["print", "users", "notif", "emerg"].indexOf(curView) >= 0 ? "admin" : "entry"));   // Admin sub pages go back to the Admin page
 function show(name){
   if (name !== "users") adminPin = null;       // Manage User locks again when you leave it
   if (name !== "monitor") monStop();           // the monitor only runs while it is on screen
-  ["login","entry","history","graph","monitor","meds","reports","notif","admin","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
+  ["login","entry","history","graph","monitor","meds","reports","trends","weekly","emerg","notif","admin","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
   curView = name;
   const g = groupOf(name);
-  document.querySelectorAll(".drawer [data-grp]").forEach(b => b.classList.toggle("active", b.dataset.grp === g));
+  document.querySelectorAll("[data-grp]").forEach(b => b.classList.toggle("active", b.dataset.grp === g));
+  $("bnav").classList.toggle("hide", !session || name === "login");
+  document.body.classList.toggle("hasnav", !!session && name !== "login");
   document.querySelectorAll(".drawer .dsub [data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === name));
   const back = !!session && name !== "entry" && name !== "login";
   $("backBtn").classList.toggle("hide", !back);
@@ -951,6 +1013,9 @@ function go(v){
   if (v === "monitor") openMonitor();
   if (v === "meds") loadMeds();
   if (v === "reports") loadReps();
+  if (v === "weekly") openWeekly();
+  if (v === "trends") openTrends();
+  if (v === "emerg") loadDocs();
   if (v === "notif") openNotif();
   if (v === "print") openPrint();
   if (v === "users") openUsers();
@@ -2264,6 +2329,202 @@ $("v-reports").addEventListener("click", async e => {
     if (res.ok){ showFlash("ok", "Report Removed", 1500); loadReps(); }
     else if (isAuthErr(res.error || "")) logout(res.error);
     else { b.disabled = false; alert(res.error || "Could not remove."); }
+  }catch(err){ b.disabled = false; alert("Could not reach the server. Nothing was changed."); }
+});
+
+/* ---------- Weekly summary (admin): the 7 days ending on wkEnd ---------- */
+const MON3 = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dmyOf = d => pad(d.getDate()) + "-" + pad(d.getMonth() + 1) + "-" + d.getFullYear();
+const numOf = v => /^-?\d+(\.\d+)?$/.test(String(v == null ? "" : v).trim()) ? parseFloat(v) : null;
+const avgOf = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+let wkEnd = null, wkTok = 0;
+function openWeekly(){ if (!wkEnd){ wkEnd = new Date(); wkEnd.setHours(0, 0, 0, 0); } $("wkOut").innerHTML = ""; loadWeekly(); }
+async function loadWeekly(){
+  const end = new Date(wkEnd), start = new Date(end), today = new Date(); start.setDate(start.getDate() - 6); today.setHours(0, 0, 0, 0);
+  $("wkLabel").textContent = pad(start.getDate()) + " " + MON3[start.getMonth()] + " – " + pad(end.getDate()) + " " + MON3[end.getMonth()] + " " + end.getFullYear();
+  $("wkNext").disabled = end >= today;
+  const box = $("wkBox"), tok = ++wkTok;
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try{
+    const r = await call("week", { from: dmyOf(start), to: dmyOf(end) });
+    if (tok !== wkTok) return;
+    if (!r.ok) return handleFail(r, box);
+    renderWeekly(r.rows || [], start);
+  }catch(e){ if (tok === wkTok) box.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
+}
+function renderWeekly(rows, start){
+  if (!rows.length){ $("wkBox").innerHTML = '<div class="empty">No readings in these 7 days.</div>'; return; }
+  const sys = [], dia = [], hr = [], sp = [], tp = [];
+  let bad = 0;
+  rows.forEach(r => {
+    const p = String(r.bp || "").split("/"), a = numOf(p[0]), b = numOf(p[1]), h = numOf(r.hr), s = numOf(r.spo2), t = numOf(r.temp);
+    if (a !== null) sys.push(a); if (b !== null) dia.push(b); if (h !== null) hr.push(h); if (s !== null) sp.push(s); if (t !== null) tp.push(t);
+    if (r.flags && (r.flags.spo2 || r.flags.hr || r.flags.bp || r.flags.temp)) bad++;
+  });
+  const f0 = v => v === null ? "-" : String(Math.round(v));
+  const bp = sys.length && dia.length ? Math.round(avgOf(sys)) + "/" + Math.round(avgOf(dia)) : "-";
+  const cards = [["Avg BP", bp, ""], ["Avg heartbeat", f0(avgOf(hr)), ""], ["Avg SpO2", sp.length ? f0(avgOf(sp)) + "%" : "-", ""],
+    ["Highest temp", tp.length ? Math.max.apply(null, tp) + "°F" : "-", ""], ["Readings", String(rows.length), ""], ["Out of range", String(bad), bad ? "o" : ""]];
+  const days = [];
+  for (let i = 0; i < 7; i++){
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    const v = rows.filter(r => r.date === dmyOf(d)).map(r => numOf(String(r.bp || "").split("/")[0])).filter(x => x !== null);
+    days.push({ lab: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()], v: avgOf(v) });
+  }
+  const hi = Math.max(LIM.sysHigh + 20, Math.max.apply(null, days.map(d => d.v || 0))), lo = 40;
+  const bars = days.map((d, i) => {
+    const x = 12 + i * 46;
+    if (d.v === null) return `<text x="${x + 15}" y="150" font-size="11" text-anchor="middle" fill="#6b7c88">${d.lab}</text><text x="${x + 15}" y="120" font-size="11" text-anchor="middle" fill="#6b7c88">–</text>`;
+    const h = Math.max(4, Math.round((d.v - lo) / (hi - lo) * 100)), col = (d.v >= LIM.sysHigh || d.v < LIM.sysLow) ? "#c2410c" : "#0b7f85";
+    return `<rect x="${x}" y="${126 - h}" width="30" height="${h}" rx="5" fill="${col}"/><text x="${x + 15}" y="${120 - h}" font-size="11" font-weight="700" text-anchor="middle" fill="#1b2a35">${Math.round(d.v)}</text><text x="${x + 15}" y="143" font-size="11" text-anchor="middle" fill="#6b7c88">${d.lab}</text>`;
+  }).join("");
+  const dls = rows.filter(r => numOf(r.pre) !== null || numOf(r.post) !== null || numOf(r.neg) !== null);
+  $("wkBox").innerHTML = '<div class="wkg">' + cards.map(c => `<div class="wkc"><small>${c[0]}</small><b class="${c[2]}">${esc(c[1])}</b></div>`).join("") + "</div>" +
+    `<div class="gcard"><div class="gt">Systolic BP by day <small>(average)</small></div><svg class="chart" viewBox="0 0 330 150" role="img" aria-label="Average systolic BP for each day">${bars}</svg></div>` +
+    '<div class="gcard"><div class="gt">Weight around DLS <small>(kg)</small></div>' + (dls.length
+      ? '<table class="mt2" style="margin-top:8px"><thead><tr><th>Date</th><th>Pre</th><th>Post</th><th>Negative</th></tr></thead><tbody>' +
+        dls.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(dashIf(r.pre) || "-")}</td><td>${esc(dashIf(r.post) || "-")}</td><td>${esc(dashIf(r.neg) || "-")}</td></tr>`).join("") + "</tbody></table>"
+      : '<div class="nodata">No DLS weights in these 7 days.</div>') + "</div>";
+}
+$("wkPrev").addEventListener("click", () => { wkEnd.setDate(wkEnd.getDate() - 7); $("wkOut").innerHTML = ""; loadWeekly(); });
+$("wkNext").addEventListener("click", () => { wkEnd.setDate(wkEnd.getDate() + 7); const t = new Date(); t.setHours(0, 0, 0, 0); if (wkEnd > t) wkEnd = t; $("wkOut").innerHTML = ""; loadWeekly(); });
+$("wkrefresh").addEventListener("click", loadWeekly);
+$("wkPdf").addEventListener("click", async () => {
+  const end = new Date(wkEnd), start = new Date(end), err = $("e-wk"), out = $("wkOut"), btn = $("wkPdf");
+  start.setDate(start.getDate() - 6); err.style.display = "none"; out.innerHTML = "";
+  if (!curPatient){ err.textContent = "No patient selected."; err.style.display = "block"; return; }
+  btn.disabled = true; btn.textContent = "Preparing PDF…";
+  try{
+    const r = await call("pdf", { from: dmyOf(start), to: dmyOf(end), patient: curPatient });
+    if (!r.ok){ if (isAuthErr(r.error || "")) return logout(r.error); err.textContent = r.error || "Could not create the PDF."; err.style.display = "block"; return; }
+    const bin = atob(r.data), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    out.innerHTML = `<div class="lnks"><a class="lnkbtn pri" href="${pdfUrl}" target="_blank" rel="noopener">🖨️ Open / Print</a><a class="lnkbtn" href="${pdfUrl}" download="${esc(r.name)}">⬇️ Download</a></div>`;
+  }catch(e){ err.textContent = "Could not create the PDF. Check your internet and that the new script version is deployed."; err.style.display = "block"; }
+  finally{ btn.disabled = false; btn.innerHTML = '📄 Create PDF of these readings <span class="gu">(PDF બનાવો)</span>'; }
+});
+
+/* ---------- Report trends (admin): one test over the report dates ---------- */
+/* Optional normal ranges, set by you / the doctor, e.g. { Creatinine: [0.6, 1.3], Potassium: [3.5, 5.0] }.
+   A test with a range gets a shaded band and orange dots outside it; a test without one is drawn plainly. */
+const REP_RANGE = {};
+let trCat = "", trTok = 0;
+async function openTrends(){
+  const box = $("trBox"), tok = ++trTok;
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try{
+    const r = await call("replist");
+    if (tok !== trTok) return;
+    if (!r.ok) return handleFail(r, box);
+    REP_CATS = (r.cats && r.cats.length) ? r.cats : REP_DEF.slice();
+    REPS = r.reps || [];
+    if (REP_CATS.indexOf(trCat) < 0) trCat = REP_CATS[0];
+    renderTrends();
+  }catch(e){ if (tok === trTok) box.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
+}
+$("trChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b){ trCat = b.dataset.cat; renderTrends(); } });
+$("trrefresh").addEventListener("click", openTrends);
+function renderTrends(){
+  $("trChips").innerHTML = REP_CATS.map(c => `<button type="button" data-cat="${esc(c)}" class="${c === trCat ? "on" : ""}">${esc(c)}</button>`).join("");
+  const rg = REP_RANGE[trCat], out = v => rg && (v < rg[0] || v > rg[1]);
+  const pts = REPS.map(r => ({ iso: repDmy2iso(r.date), date: r.date, v: numOf(r.vals && r.vals[trCat]) })).filter(x => x.v !== null && x.iso)
+    .sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : 0);
+  if (!pts.length){ $("trBox").innerHTML = '<div class="empty">No numeric values for ' + esc(trCat) + " yet.</div>"; return; }
+  const W = 340, H = 180, L = 40, R = 14, T = 20, B = 30;
+  const vals = pts.map(p => p.v).concat(rg || []);
+  let mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  if (mn === mx){ mn -= 1; mx += 1; }
+  const pad10 = (mx - mn) * 0.12; mn -= pad10; mx += pad10;
+  const t0 = Date.parse(pts[0].iso), t1 = Date.parse(pts[pts.length - 1].iso);
+  const X = p => pts.length < 2 || t1 === t0 ? (L + W - R) / 2 : L + (Date.parse(p.iso) - t0) / (t1 - t0) * (W - L - R);
+  const Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
+  const fmt = v => String(Math.round(v * 100) / 100);
+  let svg = "";
+  if (rg) svg += `<rect x="${L}" y="${Y(rg[1])}" width="${W - L - R}" height="${Math.max(2, Y(rg[0]) - Y(rg[1]))}" fill="#e0f4f4"/><text x="${L + 4}" y="${Y(rg[1]) - 3}" font-size="10" fill="#6b7c88">Normal ${rg[0]}–${rg[1]}</text>`;
+  svg += `<text x="4" y="${Y(mx - pad10) + 4}" font-size="10" fill="#6b7c88">${fmt(mx - pad10)}</text><text x="4" y="${Y(mn + pad10) + 4}" font-size="10" fill="#6b7c88">${fmt(mn + pad10)}</text>`;
+  if (pts.length > 1) svg += `<polyline points="${pts.map(p => X(p) + "," + Y(p.v)).join(" ")}" fill="none" stroke="#0b7f85" stroke-width="3" stroke-linejoin="round"/>`;
+  svg += pts.map(p => `<circle cx="${X(p)}" cy="${Y(p.v)}" r="5" fill="${out(p.v) ? "#c2410c" : "#0b7f85"}"/>` + (pts.length <= 8 ? `<text x="${X(p)}" y="${Y(p.v) - 9}" font-size="11" font-weight="700" text-anchor="middle" fill="#1b2a35">${fmt(p.v)}</text>` : "")).join("");
+  svg += `<text x="${L}" y="${H - 8}" font-size="10" fill="#6b7c88">${esc(pts[0].date)}</text>` + (pts.length > 1 ? `<text x="${W - R}" y="${H - 8}" font-size="10" text-anchor="end" fill="#6b7c88">${esc(pts[pts.length - 1].date)}</text>` : "");
+  $("trBox").innerHTML = `<div class="gcard"><div class="gt">${esc(trCat)}${repGu(trCat)}</div><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(trCat)} over time">${svg}</svg>` +
+    (pts.length < 2 ? '<div class="nodata">Add one more report with this value to see a trend line.</div>' : "") + (rg ? '<div class="lg"><span class="i"><span class="sw" style="background:#c2410c"></span>Outside normal range</span></div>' : "") + "</div>" +
+    '<div class="gcard">' + pts.slice().reverse().map(p => `<div class="rtop" style="margin:0;padding:8px 0;border-top:1px dashed var(--line)"><span>${esc(p.date)}</span><b class="${out(p.v) ? "o" : ""}">${fmt(p.v)}</b></div>`).join("") + "</div>";
+}
+
+/* ---------- Emergency card: doctors for the patient (everyone adds / edits, only the admin deletes) ---------- */
+let DOCS = [], docEdit = null;
+function setDoc(open){
+  $("docForm").classList.toggle("hide", !open);
+  $("docAddBtn").setAttribute("aria-expanded", open ? "true" : "false");
+}
+function openDocForm(d){
+  docEdit = d ? d.id : null;
+  $("docFormTitle").textContent = d ? "✏️ Edit doctor" : "➕ Add doctor";
+  $("drSave").textContent = d ? "💾 Save changes" : "➕ Add doctor";
+  $("dr_name").value = d ? d.name : ""; $("dr_occ").value = d ? dashIf(d.occ) : ""; $("dr_spec").value = d ? dashIf(d.spec) : "";
+  $("dr_addr").value = d ? dashIf(d.addr) : ""; $("dr_contact").value = d ? d.contact : "";
+  $("e-dr").style.display = "none";
+  setDoc(true);
+  if (d) $("dr_name").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function endDocEdit(){ docEdit = null; setDoc(false); }
+$("docAddBtn").addEventListener("click", () => { if ($("docForm").classList.contains("hide")) openDocForm(null); else endDocEdit(); });
+$("drCancel").addEventListener("click", endDocEdit);
+function renderDocs(){
+  const adm = isAdmin();
+  $("docList").innerHTML = DOCS.length ? DOCS.map(d => {
+    const m = /\+?\d[\d\s-]{5,}\d/.exec(d.contact || ""), num = m ? m[0].replace(/[\s-]/g, "") : "";
+    const line = [d.occ, d.spec].map(dashIf).filter(Boolean).join(" · ");
+    return `<div class="rec drc"><div class="dn">🧑‍⚕️ ${esc(d.name)}</div>` + (line ? `<div class="dl">${esc(line)}</div>` : "") +
+      (dashIf(d.addr) ? `<div class="dl">🏥 ${esc(d.addr)}</div>` : "") +
+      `<div class="ct"><span>📞 ${esc(d.contact)}</span>${num ? `<a class="lnkbtn pri" style="flex:none;padding:10px 16px" href="tel:${esc(num)}">Call <span class="gu" style="display:inline;color:inherit">(કૉલ)</span></a>` : ""}</div>` +
+      `<div class="racts"><button type="button" class="mini" data-docact="edit" data-id="${esc(d.id)}">✏️ Edit <span class="gu">(સુધારો)</span></button>` +
+      (adm ? `<button type="button" class="mini del" data-docact="del" data-id="${esc(d.id)}">🗑️ Delete <span class="gu">(રદ કરો)</span></button>` : "") + "</div></div>";
+  }).join("") : '<div class="empty">No doctors added yet.</div>';
+}
+async function loadDocs(){
+  const box = $("docList");
+  endDocEdit();
+  box.innerHTML = '<div class="empty">Loading…</div>';
+  try{
+    const r = await call("doclist");
+    if (!r.ok) return handleFail(r, box);
+    DOCS = r.docs || []; renderDocs();
+  }catch(e){ box.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
+}
+$("docrefresh").addEventListener("click", loadDocs);
+$("drSave").addEventListener("click", async () => {
+  const err = $("e-dr"), btn = $("drSave");
+  const fail = m => { err.textContent = m; err.style.display = "block"; };
+  err.style.display = "none";
+  const name = $("dr_name").value.trim(), contact = $("dr_contact").value.trim();
+  if (!name) return fail("Enter the doctor's name.");
+  if (!contact) return fail("Enter the contact details.");
+  if (!curPatient) return fail("No patient is assigned to you.");
+  btn.disabled = true;
+  try{
+    const r = await call(docEdit ? "docupdate" : "docadd", { docid: docEdit || "", docname: name, dococc: $("dr_occ").value.trim(),
+      docspec: $("dr_spec").value.trim(), docaddr: $("dr_addr").value.trim(), doccontact: contact });
+    if (r.ok){ showFlash("ok", "Doctor Saved", 1500); await loadDocs(); }
+    else if (isAuthErr(r.error || "")) logout(r.error);
+    else fail(r.error || "Could not save.");
+  }catch(e){ fail("Could not reach the server. Nothing was saved."); }
+  finally{ btn.disabled = false; }
+});
+$("v-emerg").addEventListener("click", async e => {
+  const b = e.target.closest("[data-docact]");
+  if (!b) return;
+  const d = DOCS.filter(x => x.id === b.dataset.id)[0];
+  if (!d) return;
+  if (b.dataset.docact === "edit") return openDocForm(d);
+  if (!isAdmin() || !confirm('Delete "' + d.name + '" from the emergency card?')) return;
+  b.disabled = true;
+  try{
+    const r = await call("docdelete", { docid: d.id });
+    if (r.ok){ showFlash("ok", "Doctor Deleted", 1500); loadDocs(); }
+    else if (isAuthErr(r.error || "")) logout(r.error);
+    else { b.disabled = false; alert(r.error || "Could not delete."); }
   }catch(err){ b.disabled = false; alert("Could not reach the server. Nothing was changed."); }
 });
 
