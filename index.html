@@ -385,6 +385,44 @@
   .stime select{flex:1;min-width:0;padding:8px 2px;font-size:15px;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;background-image:none}
   .mleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 4px 0;font-size:12.5px;color:var(--muted)}
   .mleg .gu{display:inline;margin:0;font-size:12.5px}
+
+  /* back button, category tabs, admin sub-menu, next medicines */
+  .back-btn{flex:none;width:44px;height:44px;border-radius:13px;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+  .tabbar{display:flex;gap:8px;padding:14px 18px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar button{flex:none;white-space:nowrap;font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--accent2);cursor:pointer}
+  .tabbar button .gu{display:inline;margin:0 0 0 3px;font-size:13px;font-weight:600;color:inherit}
+  .tabbar button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .alist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .acard{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:700;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}
+  .acard:hover{background:#eef6f7}
+  .acard .gu{display:inline;margin:0;font-size:14px}
+  .acard.out{color:var(--danger)}
+  .drawer .dcar{float:right;font-size:13px;transition:transform .15s}
+  .drawer button.open .dcar{transform:rotate(180deg)}
+  .drawer .dsub{display:flex;flex-direction:column;gap:2px;margin:0 0 4px 14px;padding-left:8px;border-left:2px solid #e0f4f4}
+  .drawer .dsub button{font-size:16px;padding:11px 12px}
+  .drawer .dsub .out{margin-top:0}
+  #medNext{margin-bottom:6px}
+  .nx{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  .nx.first{border-color:var(--accent);background:#effafa}
+  .nxt{flex:none;min-width:86px;font-weight:800;font-size:16px;color:var(--accent2)}
+  .nxt small{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .nxm{flex:1;min-width:0;font-size:15px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+  .nxnote{font-size:13.5px;color:var(--muted);margin:0 2px 8px}
+  .nxnote .gu{display:inline;font-size:13px}
+  .nx{display:block}
+  .nxh{font-weight:800;font-size:15.5px;color:var(--accent2);margin-bottom:6px}
+  .nxh .gu{display:inline;margin:0 0 0 3px;font-size:13.5px}
+  .nxb{margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--accent2);color:#fff;font-size:11px;letter-spacing:.6px;text-transform:uppercase;vertical-align:middle}
+  .nxr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}
+  .nxn{min-width:0;overflow-wrap:anywhere}
+  .nxtm{flex:none;font-weight:800;color:var(--accent2);white-space:nowrap}
+  @media(max-width:520px){
+    header.hasback{gap:8px}
+    header.hasback h1{font-size:19px}
+    header.hasback .back-btn,header.hasback .menu-btn{width:40px;height:40px}
+  }
 </style>
 </head>
 <body>
@@ -393,19 +431,15 @@
 <div class="flash hide" id="flash" role="status" aria-live="assertive"><div class="fbox"><div class="ftick" id="ftick"></div><div class="ftxt" id="ftxt"></div></div></div>
 <nav class="drawer" id="drawer">
   <div class="dt">Menu</div>
-  <button type="button" data-go="entry">➕ New Entry<span class="gu">(નવી એન્ટ્રી)</span></button>
-  <button type="button" data-go="history">📋 History<span class="gu">(હિસ્ટ્રી)</span></button>
-  <button type="button" data-go="graph">📈 Graph<span class="gu">(ગ્રાફ)</span></button>
-  <button type="button" data-go="monitor">🖥️ Monitor<span class="gu">(મોનિટર)</span></button>
-  <button type="button" data-go="meds">💊 Medicines<span class="gu">(દવાઓ)</span></button>
-  <button type="button" data-go="reports">🧪 Reports<span class="gu">(રિપોર્ટ)</span></button>
-  <button type="button" data-go="print">🖨️ Print<span class="gu">(પ્રિન્ટ)</span></button>
-  <button type="button" data-go="users" id="usersBtn" class="hide">⋮ Manage User<span class="gu">(યુઝર મેનેજ કરો)</span></button>
-  <button type="button" class="out" id="logout">🚪 Log out<span class="gu">(લોગ આઉટ)</span></button>
+  <button type="button" data-go="entry" data-grp="home">🏠 Home<span class="gu">(હોમ)</span></button>
+  <button type="button" data-go="history" data-grp="monitor">🖥️ Monitor<span class="gu">(મોનિટર)</span></button>
+  <button type="button" data-go="meds" data-grp="treat">💊 Treatment<span class="gu">(સારવાર)</span></button>
+  <button type="button" data-go="admin" data-grp="admin">⚙️ Admin<span class="gu">(એડમિન)</span></button>
 </nav>
 
 <div class="card">
   <header>
+    <button type="button" class="back-btn hide" id="backBtn" aria-label="Back">←</button>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="ico">🩺</div>
     <div class="ttl">
@@ -420,6 +454,8 @@
 
   <div class="qbar hide" id="qbar" role="status" aria-live="polite"><span id="qtext"></span><button type="button" class="mini" id="qretry">Retry now</button></div>
   <div class="qbar hide" id="nbar" role="status"><span id="ntext"></span><button type="button" class="mini" id="nbtn">Turn on</button></div>
+
+  <div class="tabbar hide" id="tabbar" role="tablist"></div>
 
   <!-- SIGN IN -->
   <section class="pane" id="v-login">
@@ -557,7 +593,7 @@
 
   <!-- MONITOR -->
   <section class="pane hide" id="v-monitor">
-    <div class="phead"><h2>🖥️ Monitor <span class="gu">(મોનિટર)</span></h2><button type="button" class="mini" id="mrefresh">🔄 Refresh</button></div>
+    <div class="phead"><h2>💓 ECG <span class="gu">(ઈસીજી)</span></h2><button type="button" class="mini" id="mrefresh">🔄 Refresh</button></div>
     <p class="sub">Shows a reading like a bedside monitor. It opens on the latest reading; pick a date and time to see an earlier one.</p>
     <label for="mdate">📅 Date <span class="gu">(તારીખ)</span></label>
     <div class="dnav">
@@ -599,6 +635,8 @@
 
   <!-- MEDICINES (everyone can view; only the admin can add / edit / schedule / remove) -->
   <section class="pane hide" id="v-meds">
+    <div class="dhead2" style="margin-top:0">Next medicines <span class="gu">(હવે પછીની દવાઓ)</span></div>
+    <div id="medNext"></div>
     <div class="phead"><h2>💊 Medicines <span class="gu">(દવાઓ)</span></h2><button type="button" class="mini" id="medrefresh">🔄 Refresh</button></div>
     <p class="sub" id="medsub"></p>
     <div id="medAdmin" class="hide">
@@ -657,6 +695,25 @@
     <div class="dhead2">✅ Reports <span class="gu">(રિપોર્ટ)</span></div>
     <div id="repActive"></div>
     <div class="med-manage"><button type="button" class="mini hide" id="repManageBtn">Update</button></div>
+  </section>
+
+  <!-- ADMIN (list of sub menus) -->
+  <section class="pane hide" id="v-admin">
+    <div class="phead"><h2>⚙️ Admin <span class="gu">(એડમિન)</span></h2></div>
+    <div class="alist">
+      <button type="button" class="acard adminonly" data-go="print">🖨️ Print<span class="gu">(પ્રિન્ટ)</span></button>
+      <button type="button" class="acard adminonly" id="usersBtn" data-go="users">👥 Manage Users<span class="gu">(યુઝર મેનેજ કરો)</span></button>
+      <button type="button" class="acard out" id="logout">🚪 Log Out<span class="gu">(લોગ આઉટ)</span></button>
+      <button type="button" class="acard" data-go="notif">🔔 Notifications<span class="gu">(નોટિફિકેશન)</span></button>
+    </div>
+  </section>
+
+  <!-- NOTIFICATIONS (everyone) -->
+  <section class="pane hide" id="v-notif">
+    <div class="phead"><h2>🔔 Notifications <span class="gu">(નોટિફિકેશન)</span></h2></div>
+    <p class="sub" id="notifSub"></p>
+    <div class="dhead2" id="notifState"></div>
+    <button type="button" class="btn submit hide" id="notifBtn">🔔 Turn on notifications <span class="gu">(નોટિફિકેશન ચાલુ કરો)</span></button>
   </section>
 
   <!-- PRINT -->
@@ -846,11 +903,38 @@ $("nbtn").addEventListener("click", async () => {
 });
 
 /* ---------- views + menu ---------- */
+/* category of each page: Monitor = History / Graph / ECG, Treatment = Medicines / Reports, Admin = Print / Manage Users / Notifications */
+const GROUPS = {
+  monitor: [["history", "📋", "History", "હિસ્ટ્રી"], ["graph", "📈", "Graph", "ગ્રાફ"], ["monitor", "💓", "ECG", "ઈસીજી"]],
+  treat:   [["meds", "💊", "Medicines", "દવાઓ"], ["reports", "🧪", "Reports", "રિપોર્ટ"]]
+};
+const groupOf = v => ({ entry: "home", history: "monitor", graph: "monitor", monitor: "monitor", meds: "treat", reports: "treat",
+                        admin: "admin", print: "admin", users: "admin", notif: "admin" })[v] || "";
+/* users: Home, History, Medicines, Reports (view only) and Notifications. Graph, ECG, Print and Manage Users are for the admin. */
+const allowedView = v => isAdmin() || ["entry", "history", "meds", "reports", "notif", "admin"].indexOf(v) >= 0;
+let curView = "login";
+function renderTabs(name){
+  const bar = $("tabbar");
+  const tabs = (GROUPS[groupOf(name)] || []).filter(t => allowedView(t[0]));
+  if (tabs.length < 2){ bar.classList.add("hide"); bar.innerHTML = ""; return; }
+  bar.innerHTML = tabs.map(t => `<button type="button" role="tab" data-go="${t[0]}" aria-selected="${t[0] === name}" class="${t[0] === name ? "on" : ""}">${t[1]} ${t[2]} <span class="gu">(${t[3]})</span></button>`).join("");
+  bar.classList.remove("hide");
+}
+$("tabbar").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+$("v-admin").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });   // Print / Manage Users / Notifications cards
+$("backBtn").addEventListener("click", () => go(["print", "users", "notif"].indexOf(curView) >= 0 ? "admin" : "entry"));   // Admin sub pages go back to the Admin page
 function show(name){
   if (name !== "users") adminPin = null;       // Manage User locks again when you leave it
   if (name !== "monitor") monStop();           // the monitor only runs while it is on screen
-  ["login","entry","history","graph","monitor","meds","reports","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
-  document.querySelectorAll(".drawer [data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === name));
+  ["login","entry","history","graph","monitor","meds","reports","notif","admin","print","users"].forEach(v => $("v-" + v).classList.toggle("hide", v !== name));
+  curView = name;
+  const g = groupOf(name);
+  document.querySelectorAll(".drawer [data-grp]").forEach(b => b.classList.toggle("active", b.dataset.grp === g));
+  document.querySelectorAll(".drawer .dsub [data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === name));
+  const back = !!session && name !== "entry" && name !== "login";
+  $("backBtn").classList.toggle("hide", !back);
+  document.querySelector("header").classList.toggle("hasback", back);
+  renderTabs(name);
   closeMenu();
 }
 function openMenu(){ $("drawer").classList.add("on"); $("overlay").classList.add("on"); }
@@ -859,7 +943,7 @@ $("menuBtn").addEventListener("click", openMenu);
 $("overlay").addEventListener("click", closeMenu);
 document.querySelectorAll(".drawer [data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
 function go(v){
-  if (!isAdmin() && ["entry", "history", "meds"].indexOf(v) < 0) v = "entry";   // users: New Entry, History and Medicines only
+  if (!allowedView(v)) v = "entry";
   show(v);
   if (v === "entry" && editing) reset();
   if (v === "history") loadHistory();
@@ -867,6 +951,7 @@ function go(v){
   if (v === "monitor") openMonitor();
   if (v === "meds") loadMeds();
   if (v === "reports") loadReps();
+  if (v === "notif") openNotif();
   if (v === "print") openPrint();
   if (v === "users") openUsers();
 }
@@ -911,7 +996,7 @@ function enterApp(){
   $("who").textContent = session.name; $("who").classList.remove("hide");
   $("menuBtn").style.visibility = "visible";
   $("usersBtn").classList.toggle("hide", !isAdmin());
-  document.querySelectorAll('.drawer [data-go="graph"],.drawer [data-go="monitor"],.drawer [data-go="reports"],.drawer [data-go="print"]').forEach(b => b.classList.toggle("hide", !isAdmin()));
+  document.querySelectorAll(".adminonly").forEach(b => b.classList.toggle("hide", !isAdmin()));   // users see only Log Out and Notifications on the Admin page
   $("pnBox").classList.remove("hide");
   showPatient();
   $("lpin").value = ""; showLoginError("");
@@ -1937,7 +2022,36 @@ function medMobTable(list, removed, adm){
   }).join("");
   return `<div class="tbl mob"><table class="mt2"><colgroup>${w.map(x => `<col style="width:${x}%">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
+/* Next medicines, grouped by Morning / Afternoon / Evening / Night: only the doses still to come today
+   (a slot without a set time uses its default time); when none are left, tomorrow's */
+const fmtMin = t => fmt12(pad(Math.floor(t / 60)) + ":" + pad(t % 60));
+function renderNext(){
+  const box = $("medNext");
+  const act = MEDS.filter(m => m.status !== "Removed");
+  if (!act.length){ box.innerHTML = '<div class="empty">No medicines in the list.</div>'; return; }
+  const all = [];
+  act.forEach(m => m.slots.forEach(sl => {
+    const x = /^(\d{1,2}):(\d{2})$/.exec((m.times && m.times[sl]) || SLOT_DEF[sl] || "");
+    if (x) all.push({ slot: sl, t: (+x[1]) * 60 + (+x[2]), m: m });
+  }));
+  const n = new Date(), nowMin = n.getHours() * 60 + n.getMinutes();
+  let list = all.filter(d => d.t >= nowMin), tomorrow = false;
+  if (!list.length){ list = all; tomorrow = true; }
+  if (!list.length){ box.innerHTML = '<div class="empty">No time is set for the medicines.</div>'; return; }
+  let first = true;
+  const groups = SLOTS.map(sl => {
+    const items = list.filter(d => d.slot === sl[0]).sort((a, b) => a.t - b.t || a.m.name.localeCompare(b.m.name));
+    if (!items.length) return "";
+    const html = `<div class="nx${first ? " first" : ""}"><div class="nxh">${sl[1]} ${sl[0]} <span class="gu">(${sl[2]})</span>${first ? '<span class="nxb">Next</span>' : ""}</div>` +
+      items.map(d => `<div class="nxr"><span class="nxn"><b>${esc(d.m.name)}</b>${dashIf(d.m.dose) ? " · " + esc(d.m.dose) : ""}</span><span class="nxtm">${esc(fmtMin(d.t))}</span></div>`).join("") + "</div>";
+    first = false;
+    return html;
+  }).join("");
+  box.innerHTML = (tomorrow ? '<div class="nxnote">No more medicines today. Tomorrow: <span class="gu">(આજે હવે કોઈ દવા બાકી નથી. આવતીકાલે:)</span></div>' : "") + groups;
+}
+setInterval(() => { if (curView === "meds") renderNext(); }, 60000);
 function renderMeds(){
+  renderNext();
   const adm = isAdmin();
   const act = MEDS.filter(m => m.status !== "Removed"), rem = MEDS.filter(m => m.status === "Removed").reverse();
   const A = $("medActive"), R = $("medRemoved");
@@ -1956,7 +2070,7 @@ async function loadMeds(){
                                 : "These are the medicines to give through the day. Only the admin can change the list.";
   endMedEdit();
   medManageMode = false;
-  A.innerHTML = '<div class="empty">Loading…</div>'; $("medRemoved").innerHTML = "";
+  A.innerHTML = '<div class="empty">Loading…</div>'; $("medRemoved").innerHTML = ""; $("medNext").innerHTML = "";
   try{
     const r = await call("medlist");
     if (!r.ok) return handleFail(r, A);
@@ -2094,12 +2208,14 @@ function repTable(list){
 }
 function renderReps(){
   $("repActive").innerHTML = REPS.length ? repTable(REPS) : '<div class="empty">No reports added yet.</div>';
-  $("repManageBtn").classList.toggle("hide", !REPS.length);
+  $("repManageBtn").classList.toggle("hide", !REPS.length || !isAdmin());
   $("repManageBtn").textContent = repManageMode ? "Done" : "Update";
 }
 async function loadReps(){
-  const A = $("repActive");
-  if (!isAdmin()) return go("entry");
+  const A = $("repActive"), adm = isAdmin();
+  $("repAdmin").classList.toggle("hide", !adm);
+  $("repsub").textContent = adm ? "Add, edit or remove lab reports by date. Newest date is shown first."
+                                : "Lab reports by date. Newest date is shown first. Only the admin can change the reports.";
   endRepEdit();
   repManageMode = false;
   A.innerHTML = '<div class="empty">Loading…</div>';
@@ -2149,6 +2265,32 @@ $("v-reports").addEventListener("click", async e => {
     else if (isAuthErr(res.error || "")) logout(res.error);
     else { b.disabled = false; alert(res.error || "Could not remove."); }
   }catch(err){ b.disabled = false; alert("Could not reach the server. Nothing was changed."); }
+});
+
+/* ---------- Notifications page (everyone) ---------- */
+function openNotif(){
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  $("notifSub").innerHTML = isAdmin()
+    ? 'You get an alert when a user adds or edits a reading. <span class="gu">(યુઝર નવી એન્ટ્રી ઉમેરે અથવા અપડેટ કરે ત્યારે તમને એલર્ટ મળશે.)</span>'
+    : 'You get a reminder every 2 hours, from 9 AM to 11 PM, to check the health readings. <span class="gu">(સવારે ૯ થી રાત્રે ૧૧ સુધી દર ૨ કલાકે હેલ્થ રીડિંગ તપાસવાનું રિમાઇન્ડર મળશે.)</span>';
+  let msg, btn = false;
+  if (!pushSupported()){
+    msg = ios ? "📲 For notifications on iPhone: tap Share → Add to Home Screen, then open the app from the Home Screen icon. (iPhone પર નોટિફિકેશન માટે: Share દબાવો → Add to Home Screen, પછી Home Screen આઇકનથી એપ ખોલો.)"
+              : "This browser does not support notifications. (આ બ્રાઉઝર નોટિફિકેશન સપોર્ટ કરતું નથી.)";
+  } else if (Notification.permission === "denied"){
+    msg = "🔕 Notifications are blocked. Allow them for this app in the phone settings. (નોટિફિકેશન બંધ છે. ફોનના સેટિંગ્સમાં આ એપ માટે ચાલુ કરો.)";
+  } else {
+    let tok = null; try{ tok = localStorage.getItem("mr_ftoken"); }catch(e){}
+    if (Notification.permission === "granted" && tok) msg = "✅ Notifications are ON for this phone. (આ ફોન પર નોટિફિકેશન ચાલુ છે.)";
+    else { msg = "🔕 Notifications are OFF for this phone. (આ ફોન પર નોટિફિકેશન બંધ છે.)"; btn = true; }
+  }
+  $("notifState").textContent = msg;
+  $("notifBtn").classList.toggle("hide", !btn);
+}
+$("notifBtn").addEventListener("click", async () => {
+  const b = $("notifBtn"); b.disabled = true;
+  await registerPush(true);
+  b.disabled = false; openNotif();
 });
 
 /* ---------- Print (A4 PDF of the Google Sheet) ---------- */
