@@ -395,6 +395,8 @@
   .tabbar button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
   .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:620px;z-index:15;display:flex;background:#fff;border-top:1.5px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
   .bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 0;min-height:56px;border-radius:12px;cursor:pointer}
+  #remark{min-height:56px;height:56px}
+  .bnav .bi{font-size:23px;line-height:1.1}
   .bnav button small{font-size:11px;font-weight:600}
   .bnav button.active{color:var(--accent2);background:#e0f4f4}
   @media(min-width:641px){.bnav{display:none!important}}
@@ -409,7 +411,7 @@
   .trchips button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
   .o{color:#c2410c}
   .drc .dn{font-size:18px;font-weight:800}.drc .dl{font-size:14.5px;margin-top:4px;overflow-wrap:anywhere}
-  .drc .ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-weight:700}
+  .drc .ct{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-size:14.5px}
   .alist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
   .acard{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:700;padding:16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}
   .acard:hover{background:#eef6f7}
@@ -427,6 +429,9 @@
   .nxt small{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
   .nxm{flex:1;min-width:0;font-size:15px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
   .nxnote{font-size:13.5px;color:var(--muted);margin:0 2px 8px}
+  .nx.past{opacity:.6}
+  .nxr.past{color:var(--muted)}
+  .nxr.cur{background:#e0f4f4;border-radius:8px;padding:5px 8px;margin:2px -8px;font-weight:700}
   .nxnote .gu{display:inline;font-size:13px}
   .nx{display:block}
   .nxh{font-weight:800;font-size:15.5px;color:var(--accent2);margin-bottom:6px}
@@ -435,6 +440,20 @@
   .nxr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}
   .nxn{min-width:0;overflow-wrap:anywhere}
   .nxtm{flex:none;font-weight:800;color:var(--accent2);white-space:nowrap}
+  .purchase-panel{margin:18px 0;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:#f8fcfc}
+  .purchase-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .purchase-head h3{margin:0;color:var(--accent2);font-size:18px}
+  .purchase-help{font-size:13px;color:var(--muted);margin:4px 0 12px;line-height:1.45}
+  .purchase-table-wrap{overflow-x:auto}.purchase-table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
+  .purchase-table th,.purchase-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
+  .purchase-table th{background:#eaf6f6;color:var(--accent2);font-size:12px}.purchase-table input[type=number]{width:76px;padding:8px 6px;text-align:center;font-size:14px}
+  .purchase-total{display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:12px 4px;font-size:17px;font-weight:800;color:var(--accent2)}
+  .med-accordion{margin:12px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
+  .med-accordion>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:0;background:#f1f8f8;color:var(--accent2);font:inherit;font-weight:800;text-align:left;cursor:pointer}
+  .med-accordion>button .arr{transition:transform .2s}.med-accordion>button[aria-expanded="true"] .arr{transform:rotate(180deg)}
+  .med-accordion-content{padding:10px}
+  .purchase-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.purchase-actions .mini{min-height:38px}
+  .purchase-empty{padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);background:#fff}
   @media(max-width:520px){
     header.hasback{gap:8px}
     header.hasback h1{font-size:19px}
@@ -454,7 +473,7 @@
   <button type="button" data-go="admin" data-grp="admin">⚙️ Admin<span class="gu">(એડમિન)</span></button>
 </nav>
 
-<nav class="bnav hide" id="bnav" aria-label="Main"><button type="button" data-go="entry" data-grp="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span><small>(હોમ)</small></button><button type="button" data-go="history" data-grp="monitor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Monitor</span><small>(મોનિટર)</small></button><button type="button" data-go="meds" data-grp="treat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/></svg><span>Treatment</span><small>(સારવાર)</small></button><button type="button" data-go="admin" data-grp="admin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Admin</span><small>(એડમિન)</small></button></nav>
+<nav class="bnav hide" id="bnav" aria-label="Main"><button type="button" data-go="entry" data-grp="home"><span class="bi" aria-hidden="true">🏠</span><span>Home</span><small>(હોમ)</small></button><button type="button" data-go="history" data-grp="monitor"><span class="bi" aria-hidden="true">🖥️</span><span>Monitor</span><small>(મોનિટર)</small></button><button type="button" data-go="meds" data-grp="treat"><span class="bi" aria-hidden="true">💊</span><span>Treatment</span><small>(સારવાર)</small></button><button type="button" data-go="admin" data-grp="admin"><span class="bi" aria-hidden="true">⚙️</span><span>Admin</span><small>(એડમિન)</small></button></nav>
 <div class="card">
   <header>
     <button type="button" class="back-btn hide" id="backBtn" aria-label="Back">←</button>
@@ -578,7 +597,7 @@
 
     <div class="full">
       <label for="remark">📝 Remark<span class="gu">(નોંધ)</span></label>
-      <textarea id="remark" placeholder="Notes, symptoms, medication…"></textarea>
+      <textarea id="remark" rows="2" placeholder="Notes, symptoms, medication…"></textarea>
     </div>
 
     <div class="toast" id="toast"></div>
@@ -653,13 +672,13 @@
 
   <!-- MEDICINES (everyone can view; only the admin can add / edit / schedule / remove) -->
   <section class="pane hide" id="v-meds">
+    <div class="phead" style="margin-top:0"><h2>💊 Medicines <span class="gu">(દવાઓ)</span></h2><button type="button" class="mini" id="medrefresh2">🔄 Refresh</button></div>
     <div class="dhead2" style="margin-top:0">Next medicines <span class="gu">(હવે પછીની દવાઓ)</span></div>
     <div id="medNext"></div>
-    <div class="phead"><h2>💊 Medicines <span class="gu">(દવાઓ)</span></h2><button type="button" class="mini" id="medrefresh">🔄 Refresh</button></div>
+    <div id="medAdminOnly" class="hide">
     <p class="sub" id="medsub"></p>
     <div id="medAdmin" class="hide">
-      <button type="button" class="section dlsbtn" id="medAddBtn" aria-expanded="false" aria-controls="medForm"><span>➕ ADD MEDICINE <span class="gu">(દવા ઉમેરો)</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div id="medForm" class="hide">
+      <div class="med-accordion"><button type="button" id="medAddBtn" aria-expanded="false" aria-controls="medForm"><span>➕ ADD MEDICINE <span class="gu">(દવા ઉમેરો)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content hide" id="medForm">
         <div class="dhead2" id="medFormTitle">➕ Add medicine</div>
         <label for="mname">💊 Medicine name <span class="gu">(દવાનું નામ)</span></label>
         <input id="mname" maxlength="60" autocomplete="off" placeholder="e.g. Paracetamol 500">
@@ -668,6 +687,8 @@
         <input id="mcatnew" class="hide" maxlength="20" autocomplete="off" placeholder="New category name" style="margin-top:8px">
         <label for="mcomp">🏭 Company <small>(optional)</small> <span class="gu">(કંપની)</span></label>
         <input id="mcomp" maxlength="60" autocomplete="off" placeholder="e.g. Cipla">
+        <label for="mprice">💰 Price per unit (optional) <span class="gu">(એકમ દીઠ કિંમત)</span></label>
+        <input id="mprice" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" placeholder="e.g. 5.50">
         <label for="mdose">💧 Dose <small>(optional)</small> <span class="gu">(માત્રા)</span></label>
         <input id="mdose" maxlength="40" autocomplete="off" placeholder="e.g. 1 tablet, 5 ml">
         <label>⏰ When to give <span class="gu">(ક્યારે આપવી)</span></label>
@@ -677,13 +698,13 @@
         <div class="err" id="e-med"></div>
         <button type="button" class="btn submit" id="medSave">➕ Add medicine</button>
         <button type="button" class="btn cancel" id="medCancel">✖ Cancel</button>
-      </div>
+      </div></div>
     </div>
-    <div class="dhead2">✅ Medicines to give <span class="gu">(આપવાની દવાઓ)</span></div>
-    <div id="medActive"></div>
-    <div class="med-manage"><button type="button" class="mini hide" id="medManageBtn">Update</button></div>
-    <div class="dhead2">Removed medicines <span class="gu">(કાઢી નાખેલી દવાઓ)</span></div>
-    <div id="medRemoved"></div>
+    <div class="purchase-panel hide" id="purchasePanel"><div class="purchase-head"><h3>🛒 Medicine Purchase List <span class="gu">(દવા ખરીદી યાદી)</span></h3><span id="purchaseCount" class="gu"></span></div><p class="purchase-help">All active medicines are loaded automatically. Enter the required quantity. After saving, you can change quantities and update the list, or remove individual medicines.</p><div id="purchaseList"></div><div class="purchase-total"><span>Total amount</span><span id="purchaseTotal">₹0.00</span></div><div class="purchase-actions"><button type="button" class="mini" id="purchaseSave">💾 Save / Update list</button><button type="button" class="mini" id="purchaseReset">↻ Reset</button><button type="button" class="mini" id="purchaseCancel">✖ Cancel</button></div><div class="purchase-help" id="purchaseSavedNote" aria-live="polite"></div></div>
+    <div class="med-accordion"><button type="button" id="medActiveToggle" aria-expanded="true"><span>✅ Medicines to give <span class="gu">(આપવાની દવાઓ)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content" id="medActiveWrap"><div id="medActive"></div></div></div>
+    <div class="med-accordion"><button type="button" id="medRemovedToggle" aria-expanded="false"><span>Removed medicines <span class="gu">(કાઢી નાખેલી દવાઓ)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content hide" id="medRemovedWrap"><div id="medRemoved"></div></div></div>
+    <div class="med-manage" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px"><button type="button" class="mini hide" id="medManageBtn">Update</button><button type="button" class="mini" id="purchaseOpen">🛒 Purchase medicine</button></div>
+    </div>
   </section>
 
   <!-- REPORTS (admin only: add / edit / remove lab reports by date) -->
@@ -2023,6 +2044,7 @@ $("mcat").addEventListener("change", () => {
 });
 /* Add-medicine section: hidden by default, opened with its bar (same as DLS) */
 function setMed(open){
+  if(open) closeMedAccordions("medAddBtn");
   $("medForm").classList.toggle("hide", !open);
   $("medAddBtn").setAttribute("aria-expanded", open ? "true" : "false");
 }
@@ -2033,6 +2055,7 @@ function openMedForm(m){
   $("mname").value = m ? m.name : "";
   fillCats(m ? m.cat : MCATS[0]);
   $("mcomp").value = m && m.company !== "-" ? m.company : "";
+  $("mprice").value = m ? getMedPrice(m) : "";
   $("mdose").value = m && m.dose !== "-" ? m.dose : "";
   $("mnote").value = m && m.note !== "-" ? m.note : "";
   document.querySelectorAll("#mslots .slotbox").forEach(box => {
@@ -2087,8 +2110,9 @@ function medMobTable(list, removed, adm){
   }).join("");
   return `<div class="tbl mob"><table class="mt2"><colgroup>${w.map(x => `<col style="width:${x}%">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-/* Next medicines, grouped by Morning / Afternoon / Evening / Night: only the doses still to come today
-   (a slot without a set time uses its default time); when none are left, tomorrow's */
+/* Next medicines: the whole day's list, session wise (Morning / Afternoon / Evening / Night).
+   Doses whose time has passed stay in the list, faded with a tick; the session with the next dose is highlighted.
+   A slot without a set time uses its default time. */
 const fmtMin = t => fmt12(pad(Math.floor(t / 60)) + ":" + pad(t % 60));
 function renderNext(){
   const box = $("medNext");
@@ -2099,24 +2123,59 @@ function renderNext(){
     const x = /^(\d{1,2}):(\d{2})$/.exec((m.times && m.times[sl]) || SLOT_DEF[sl] || "");
     if (x) all.push({ slot: sl, t: (+x[1]) * 60 + (+x[2]), m: m });
   }));
+  if (!all.length){ box.innerHTML = '<div class="empty">No time is set for the medicines.</div>'; return; }
   const n = new Date(), nowMin = n.getHours() * 60 + n.getMinutes();
-  let list = all.filter(d => d.t >= nowMin), tomorrow = false;
-  if (!list.length){ list = all; tomorrow = true; }
-  if (!list.length){ box.innerHTML = '<div class="empty">No time is set for the medicines.</div>'; return; }
-  let first = true;
+  const up = all.filter(d => d.t >= nowMin).map(d => d.t);
+  const nextT = up.length ? Math.min.apply(null, up) : -1;
+  let firstDone = false;
   const groups = SLOTS.map(sl => {
-    const items = list.filter(d => d.slot === sl[0]).sort((a, b) => a.t - b.t || a.m.name.localeCompare(b.m.name));
+    const items = all.filter(d => d.slot === sl[0]).sort((a, b) => a.t - b.t || a.m.name.localeCompare(b.m.name));
     if (!items.length) return "";
-    const html = `<div class="nx${first ? " first" : ""}"><div class="nxh">${sl[1]} ${sl[0]} <span class="gu">(${sl[2]})</span>${first ? '<span class="nxb">Next</span>' : ""}</div>` +
-      items.map(d => `<div class="nxr"><span class="nxn"><b>${esc(d.m.name)}</b>${dashIf(d.m.dose) ? " · " + esc(d.m.dose) : ""}</span><span class="nxtm">${esc(fmtMin(d.t))}</span></div>`).join("") + "</div>";
-    first = false;
-    return html;
+    const isNext = !firstDone && items.some(d => d.t === nextT);
+    if (isNext) firstDone = true;
+    const allPast = items.every(d => d.t < nowMin);
+    const groupId = "nxgroup-" + sl[0].toLowerCase();
+    const bodyId = groupId + "-body";
+    return `<div class="nx${isNext ? " first" : ""}${allPast ? " past" : ""}"><button type="button" class="nxh" aria-expanded="${allPast ? "false" : "true"}" aria-controls="${bodyId}" data-nxtoggle="${bodyId}" style="width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:0 0 6px;color:inherit;text-align:left;cursor:pointer"><span>${sl[1]} ${sl[0]} <span class="gu">(${sl[2]})</span>${isNext ? '<span class="nxb">Next</span>' : ""}</span><span class="arr">${allPast ? "⌄" : "⌃"}</span></button><div id="${bodyId}" class="nxbody" ${allPast ? "hidden" : ""}>` +
+      items.map(d => `<div class="nxr${d.t < nowMin ? " past" : ""}${d.t === nextT ? " cur" : ""}"><span class="nxn">${d.t < nowMin ? "✓ " : ""}<b>${esc(d.m.name)}</b>${dashIf(d.m.dose) ? " · " + esc(d.m.dose) : ""}</span><span class="nxtm">${esc(fmtMin(d.t))}</span></div>`).join("") + "</div></div>";
   }).join("");
-  box.innerHTML = (tomorrow ? '<div class="nxnote">No more medicines today. Tomorrow: <span class="gu">(આજે હવે કોઈ દવા બાકી નથી. આવતીકાલે:)</span></div>' : "") + groups;
+  box.innerHTML = '<div class="nxnote">Highlighted = next to give · Faded ✓ = time has passed <span class="gu">(ઘેરો = હવે પછી · ફીકો ✓ = સમય થઈ ગયો)</span></div>' +
+    (nextT < 0 ? '<div class="nxnote"><b>All medicines for today are done.</b> <span class="gu">(આજની બધી દવાઓ થઈ ગઈ.)</span></div>' : "") + groups;
 }
+$("medNext").addEventListener("click", e => { const b=e.target.closest("[data-nxtoggle]"); if(!b)return; const body=$(b.dataset.nxtoggle); const open=b.getAttribute("aria-expanded")!=="true"; b.setAttribute("aria-expanded",String(open)); body.hidden=!open; const a=b.querySelector(".arr"); if(a)a.textContent=open?"⌃":"⌄"; });
 setInterval(() => { if (curView === "meds") renderNext(); }, 60000);
+const purchaseQty = Object.create(null);
+const medPriceStoreKey = () => "mr_med_prices_v1_" + (curPatient || "default");
+const purchaseStoreKey = () => "mr_current_purchase_v1_" + (curPatient || "default");
+function readStore(key, fallback){ try { const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; } catch(e){ return fallback; } }
+function getMedPrice(m){ return m.price==null?"":String(m.price); }
+function getSavedPurchase(){ return readStore(purchaseStoreKey(), null); }
+function renderPurchaseList(){
+ const active=MEDS.filter(m=>m.status!=="Removed"),host=$("purchaseList"),saved=getSavedPurchase();
+ const visible=saved && Array.isArray(saved.items) ? active.filter(m=>saved.items.some(x=>String(x.id)===String(m.id))) : active;
+ $("purchaseCount").textContent=visible.length+" medicines";
+ if(!visible.length){host.innerHTML='<div class="purchase-empty">No medicines selected for purchase. Enter required quantities before saving.</div>';$ ("purchaseTotal").textContent="₹0.00";return;}
+ host.innerHTML='<div class="purchase-table-wrap"><table class="purchase-table"><thead><tr><th>Medicine</th><th>Company</th><th>Price / unit</th><th>Required qty</th><th>Amount</th><th>Action</th></tr></thead><tbody>'+visible.map((m,i)=>{
+  const k=String(m.id||m.name||i),q=(saved&&saved.items?saved.items:[]).find(x=>String(x.id)===k)||{},req=purchaseQty[k]?.required??(q.required??""),price=Number(getMedPrice(m))||0,amount=(Number(req)||0)*price;
+  return `<tr><td><b>${esc(m.name)}</b><small style="display:block;color:var(--muted)">${esc([dashIf(m.dose),(m.slots||[]).join(", ")].filter(Boolean).join(" · "))}</small></td><td>${esc(dashIf(m.company)||"–")}</td><td>₹${price.toFixed(2)}</td><td><input type="number" min="0" step="1" inputmode="numeric" placeholder="Qty" data-pqty="required" data-key="${esc(k)}" value="${esc(req)}"></td><td class="purchase-row-amount" data-amount="${esc(k)}">₹${amount.toFixed(2)}</td><td><button type="button" class="med-icon del" title="Remove from purchase list" aria-label="Remove from purchase list" data-premove="${esc(k)}">X</button></td></tr>`;
+ }).join('')+'</tbody></table></div>';
+ updatePurchaseTotal();
+ $("purchaseSavedNote").textContent=saved?"Saved list: you can edit quantities and select Update list, or remove a medicine with X. Only selected medicines are shown until Reset.":"Enter required quantities, then Save. Empty quantities will not be saved.";
+}
+function updatePurchaseTotal(){let total=0;const saved=getSavedPurchase(),active=MEDS.filter(m=>m.status!=="Removed"),visible=saved&&saved.items?active.filter(m=>saved.items.some(x=>String(x.id)===String(m.id))):active;visible.forEach((m,i)=>{const k=String(m.id||m.name||i),q=purchaseQty[k]||{},si=saved&&saved.items?saved.items.find(x=>String(x.id)===k):null,qty=q.required!=null?q.required:(si?si.required:"");const amt=(Number(qty)||0)*(Number(getMedPrice(m))||0);total+=amt;const cell=document.querySelector(`[data-amount="${CSS.escape(k)}"]`);if(cell)cell.textContent="₹"+amt.toFixed(2);});$("purchaseTotal").textContent="₹"+total.toFixed(2);}
+$("purchaseList").addEventListener("input",e=>{const f=e.target.closest("[data-pqty]");if(!f)return;const k=f.dataset.key;purchaseQty[k]=purchaseQty[k]||{};purchaseQty[k].required=f.value;updatePurchaseTotal();});
+$("purchaseOpen").addEventListener("click",()=>{const panel=$("purchasePanel"),open=panel.classList.contains("hide");panel.classList.toggle("hide",!open);if(open)renderPurchaseList();});
+$("purchaseSave").addEventListener("click",()=>{const saved=getSavedPurchase(),allowed=saved&&Array.isArray(saved.items)?saved.items.map(x=>String(x.id)):MEDS.filter(m=>m.status!=="Removed").map((m,i)=>String(m.id||m.name||i));const items=MEDS.filter(m=>m.status!=="Removed").map((m,i)=>{const k=String(m.id||m.name||i),q=purchaseQty[k]||{},old=saved&&saved.items?saved.items.find(x=>String(x.id)===k):null;return {id:k,required:String(q.required??(old?old.required:"")).trim()};}).filter(x=>allowed.includes(x.id)&&x.required!==""&&Number(x.required)>0);if(!items.length){showFlash("err","Enter at least one required quantity before saving",2200);return;}localStorage.setItem(purchaseStoreKey(),JSON.stringify({items,savedAt:new Date().toISOString()}));Object.keys(purchaseQty).forEach(k=>delete purchaseQty[k]);renderPurchaseList();showFlash("ok","Purchase list updated",1500);});
+$("purchaseList").addEventListener("click",e=>{const b=e.target.closest("[data-premove]");if(!b)return;const k=b.dataset.premove,saved=getSavedPurchase();if(saved&&Array.isArray(saved.items)){saved.items=saved.items.filter(x=>String(x.id)!==k);if(saved.items.length)localStorage.setItem(purchaseStoreKey(),JSON.stringify(saved));else localStorage.removeItem(purchaseStoreKey());}delete purchaseQty[k];renderPurchaseList();});
+$("purchaseReset").addEventListener("click",()=>{if(!confirm("Reset the saved purchase list and show all active medicines again?"))return;localStorage.removeItem(purchaseStoreKey());Object.keys(purchaseQty).forEach(k=>delete purchaseQty[k]);renderPurchaseList();});
+$("purchaseCancel").addEventListener("click",()=>{$("purchasePanel").classList.add("hide");});
+function closeMedAccordions(except){["medAddBtn","medActiveToggle","medRemovedToggle"].forEach(id=>{if(id===except)return;const b=$(id);if(!b)return;b.setAttribute("aria-expanded","false");const target=$(b.getAttribute("aria-controls")||({medActiveToggle:"medActiveWrap",medRemovedToggle:"medRemovedWrap"}[id]));if(target)target.classList.add("hide");});}
+function toggleMedAccordion(buttonId,contentId){const b=$(buttonId),c=$(contentId),open=b.getAttribute("aria-expanded")!=="true";closeMedAccordions(open?buttonId:null);b.setAttribute("aria-expanded",String(open));c.classList.toggle("hide",!open);}
+$("medActiveToggle").addEventListener("click",()=>toggleMedAccordion("medActiveToggle","medActiveWrap"));
+$("medRemovedToggle").addEventListener("click",()=>toggleMedAccordion("medRemovedToggle","medRemovedWrap"));
 function renderMeds(){
   renderNext();
+  renderPurchaseList();
   const adm = isAdmin();
   const act = MEDS.filter(m => m.status !== "Removed"), rem = MEDS.filter(m => m.status === "Removed").reverse();
   const A = $("medActive"), R = $("medRemoved");
@@ -2131,6 +2190,7 @@ function renderMeds(){
 async function loadMeds(){
   const adm = isAdmin(), A = $("medActive");
   $("medAdmin").classList.toggle("hide", !adm);
+  $("medAdminOnly").classList.toggle("hide", !adm);      // Add medicine, Medicines to give and Removed medicines are for the admin only
   $("medsub").textContent = adm ? "Add, edit, schedule or remove medicines. Users can only view this list."
                                 : "These are the medicines to give through the day. Only the admin can change the list.";
   endMedEdit();
@@ -2143,7 +2203,7 @@ async function loadMeds(){
     renderMeds();
   }catch(e){ A.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
 }
-$("medrefresh").addEventListener("click", loadMeds);
+$("medrefresh2").addEventListener("click", loadMeds);
 $("medManageBtn").addEventListener("click", () => { medManageMode = !medManageMode; renderMeds(); });
 
 $("medSave").addEventListener("click", async () => {
@@ -2163,7 +2223,7 @@ $("medSave").addEventListener("click", async () => {
   btn.disabled = true;
   try{
     const r = await call(medEdit ? "medupdate" : "medadd", {
-      medid: medEdit || "", medname: name, medcat: cat, medcompany: $("mcomp").value.trim(),
+      medid: medEdit || "", medname: name, medcat: cat, medcompany: $("mcomp").value.trim(), medprice: $("mprice").value.trim(),
       meddose: $("mdose").value.trim(), medslots: slots.join(","), mednote: $("mnote").value.trim() });
     if (r.ok){ showFlash("ok", "Medicine Saved", 1500); await loadMeds(); }
     else if (isAuthErr(r.error || "")) logout(r.error);
@@ -2475,10 +2535,9 @@ function renderDocs(){
   const adm = isAdmin();
   $("docList").innerHTML = DOCS.length ? DOCS.map(d => {
     const m = /\+?\d[\d\s-]{5,}\d/.exec(d.contact || ""), num = m ? m[0].replace(/[\s-]/g, "") : "";
-    const line = [d.occ, d.spec].map(dashIf).filter(Boolean).join(" · ");
-    return `<div class="rec drc"><div class="dn">🧑‍⚕️ ${esc(d.name)}</div>` + (line ? `<div class="dl">${esc(line)}</div>` : "") +
-      (dashIf(d.addr) ? `<div class="dl">🏥 ${esc(d.addr)}</div>` : "") +
-      `<div class="ct"><span>📞 ${esc(d.contact)}</span>${num ? `<a class="lnkbtn pri" style="flex:none;padding:10px 16px" href="tel:${esc(num)}">Call <span class="gu" style="display:inline;color:inherit">(કૉલ)</span></a>` : ""}</div>` +
+    const ln = v => dashIf(v) ? `<div class="dl">${esc(v)}</div>` : "";
+    return `<div class="rec drc"><div class="dn">${esc(d.name)}</div>${ln(d.occ)}${ln(d.spec)}${ln(d.addr)}` +
+      `<div class="ct"><span>${esc(d.contact)}</span>${num ? `<a class="lnkbtn pri" style="flex:none;padding:10px 16px" href="tel:${esc(num)}">Call <span class="gu" style="display:inline;color:inherit">(કૉલ)</span></a>` : ""}</div>` +
       `<div class="racts"><button type="button" class="mini" data-docact="edit" data-id="${esc(d.id)}">✏️ Edit <span class="gu">(સુધારો)</span></button>` +
       (adm ? `<button type="button" class="mini del" data-docact="del" data-id="${esc(d.id)}">🗑️ Delete <span class="gu">(રદ કરો)</span></button>` : "") + "</div></div>";
   }).join("") : '<div class="empty">No doctors added yet.</div>';
