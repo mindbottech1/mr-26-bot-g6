@@ -446,7 +446,7 @@
   .purchase-help{font-size:13px;color:var(--muted);margin:4px 0 12px;line-height:1.45}
   .purchase-table-wrap{overflow-x:auto}.purchase-table{width:100%;border-collapse:collapse;min-width:560px;background:#fff}
   .purchase-table th,.purchase-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:middle}
-  .purchase-table th{background:#eaf6f6;color:var(--accent2);font-size:12px}.purchase-table input[type=number]{width:76px;padding:8px 6px;text-align:center;font-size:14px}
+  .purchase-table th{background:#eaf6f6;color:var(--accent2);font-size:12px}.purchase-table th:first-child,.purchase-table td:first-child{position:sticky;left:0;z-index:2;min-width:150px;text-align:left;box-shadow:1px 0 0 var(--line)}.purchase-table th:first-child{background:#eaf6f6}.purchase-table td:first-child{background:#fff}.purchase-table input[type=number]{width:76px;padding:8px 6px;text-align:center;font-size:14px}
   .purchase-total{display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:12px 4px;font-size:17px;font-weight:800;color:var(--accent2)}
   .med-accordion{margin:12px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}
   .med-accordion>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:0;background:#f1f8f8;color:var(--accent2);font:inherit;font-weight:800;text-align:left;cursor:pointer}
@@ -701,7 +701,7 @@
       </div></div>
     </div>
     <div class="purchase-panel hide" id="purchasePanel"><div class="purchase-head"><h3>🛒 Medicine Purchase List <span class="gu">(દવા ખરીદી યાદી)</span></h3><span id="purchaseCount" class="gu"></span></div><p class="purchase-help">All active medicines are loaded automatically. Enter the required quantity. After saving, you can change quantities and update the list, or remove individual medicines.</p><div id="purchaseList"></div><div class="purchase-total"><span>Total amount</span><span id="purchaseTotal">₹0.00</span></div><div class="purchase-actions"><button type="button" class="mini" id="purchaseSave">💾 Save / Update list</button><button type="button" class="mini" id="purchaseReset">↻ Reset</button><button type="button" class="mini" id="purchaseCancel">✖ Cancel</button></div><div class="purchase-help" id="purchaseSavedNote" aria-live="polite"></div></div>
-    <div class="med-accordion"><button type="button" id="medActiveToggle" aria-expanded="true"><span>✅ Medicines to give <span class="gu">(આપવાની દવાઓ)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content" id="medActiveWrap"><div id="medActive"></div></div></div>
+    <div class="med-accordion"><button type="button" id="medActiveToggle" aria-expanded="false" aria-controls="medActiveWrap"><span>✅ Medicines to give <span class="gu">(આપવાની દવાઓ)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content hide" id="medActiveWrap"><div id="medActive"></div></div></div>
     <div class="med-accordion"><button type="button" id="medRemovedToggle" aria-expanded="false"><span>Removed medicines <span class="gu">(કાઢી નાખેલી દવાઓ)</span></span><span class="arr">⌄</span></button><div class="med-accordion-content hide" id="medRemovedWrap"><div id="medRemoved"></div></div></div>
     <div class="med-manage" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px"><button type="button" class="mini hide" id="medManageBtn">Update</button><button type="button" class="mini" id="purchaseOpen">🛒 Purchase medicine</button></div>
     </div>
@@ -2170,6 +2170,9 @@ $("purchaseList").addEventListener("click",e=>{const b=e.target.closest("[data-p
 $("purchaseReset").addEventListener("click",()=>{if(!confirm("Reset the saved purchase list and show all active medicines again?"))return;localStorage.removeItem(purchaseStoreKey());Object.keys(purchaseQty).forEach(k=>delete purchaseQty[k]);renderPurchaseList();});
 $("purchaseCancel").addEventListener("click",()=>{$("purchasePanel").classList.add("hide");});
 function closeMedAccordions(except){["medAddBtn","medActiveToggle","medRemovedToggle"].forEach(id=>{if(id===except)return;const b=$(id);if(!b)return;b.setAttribute("aria-expanded","false");const target=$(b.getAttribute("aria-controls")||({medActiveToggle:"medActiveWrap",medRemovedToggle:"medRemovedWrap"}[id]));if(target)target.classList.add("hide");});}
+// Close an expanded medicine accordion whenever the user moves to another button.
+// Accordion heading buttons are excluded so they can still open/close themselves.
+document.addEventListener("click",e=>{const btn=e.target.closest("button");if(!btn)return;if(["medAddBtn","medActiveToggle","medRemovedToggle"].includes(btn.id))return;closeMedAccordions(null);},true);
 function toggleMedAccordion(buttonId,contentId){const b=$(buttonId),c=$(contentId),open=b.getAttribute("aria-expanded")!=="true";closeMedAccordions(open?buttonId:null);b.setAttribute("aria-expanded",String(open));c.classList.toggle("hide",!open);}
 $("medActiveToggle").addEventListener("click",()=>toggleMedAccordion("medActiveToggle","medActiveWrap"));
 $("medRemovedToggle").addEventListener("click",()=>toggleMedAccordion("medRemovedToggle","medRemovedWrap"));
@@ -2204,7 +2207,7 @@ async function loadMeds(){
   }catch(e){ A.innerHTML = '<div class="empty">Could not load data. Check your internet.</div>'; }
 }
 $("medrefresh2").addEventListener("click", loadMeds);
-$("medManageBtn").addEventListener("click", () => { medManageMode = !medManageMode; renderMeds(); });
+$("medManageBtn").addEventListener("click", () => { medManageMode = !medManageMode; if (medManageMode) { closeMedAccordions("medActiveToggle"); $("medActiveToggle").setAttribute("aria-expanded","true"); $("medActiveWrap").classList.remove("hide"); } renderMeds(); });
 
 $("medSave").addEventListener("click", async () => {
   if (!isAdmin()) return;
